@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bulky.doll — Ideas de contenido y estrategia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:    oklch(0.987 0.008 75);
+  --paper-2:  oklch(0.962 0.013 70);
+  --paper-3:  oklch(0.935 0.018 65);
+  --ink:      oklch(0.235 0.018 45);
+  --ink-2:    oklch(0.205 0.016 45);
+  --ink-soft: oklch(0.46 0.014 48);
+  --ink-mute: oklch(0.60 0.012 55);
+  --coral:    oklch(0.70 0.135 30);
+  --coral-deep: oklch(0.585 0.145 30);
+  --coral-tint: oklch(0.945 0.03 35);
+  --terra:    oklch(0.63 0.115 52);
+  --line:     oklch(0.885 0.012 62);
+  --line-2:   oklch(0.82 0.015 60);
+  --on-dark:  oklch(0.95 0.012 75);
+  --on-dark-soft: oklch(0.78 0.012 70);
+
+  --serif: 'Bricolage Grotesque', system-ui, sans-serif;
+  --sans:  'Hanken Grotesk', system-ui, sans-serif;
+  --mono:  'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --col: 880px;
+}
+
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:18px;
+  line-height:1.62;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{ background:var(--coral); color:var(--paper); }
+
+/* progress bar */
+.progress{
+  position:fixed; top:0; left:0; height:3px; width:0%;
+  background:var(--coral); z-index:60;
+  transition:width .08s linear;
+}
+
+/* top bar */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px clamp(20px,5vw,48px);
+  background:color-mix(in oklch, var(--paper) 86%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .mark{
+  font-family:var(--mono); font-size:.78rem; font-weight:500;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--ink);
+}
+.topbar .mark b{ color:var(--coral-deep); }
+.topbar .tag{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-mute);
+}
+
+.wrap{ max-width:var(--col); margin:0 auto; padding:0 clamp(20px,5vw,48px); }
+
+/* ---------- HERO ---------- */
+.hero{ padding:clamp(56px,10vw,120px) 0 clamp(40px,7vw,72px); }
+.hero .eyebrow{
+  font-family:var(--mono); font-size:.74rem; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--coral-deep); margin:0 0 26px;
+  display:flex; align-items:center; gap:12px;
+}
+.hero .eyebrow::after{ content:""; flex:1; height:1px; background:var(--line-2); }
+.hero h1{
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(3.2rem,12vw,7.4rem); line-height:.92;
+  letter-spacing:-.03em; margin:0; color:var(--ink-2);
+}
+.hero h1 .dot{ color:var(--coral); }
+.hero .lede{
+  font-size:clamp(1.15rem,2.6vw,1.5rem); line-height:1.45;
+  color:var(--ink-soft); max-width:30ch; margin:28px 0 0; font-weight:400;
+}
+.hero .meta{
+  display:flex; flex-wrap:wrap; gap:10px 14px; margin-top:38px;
+}
+.hero .meta span{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-soft);
+  border:1px solid var(--line-2); border-radius:999px;
+  padding:7px 14px;
+}
+
+/* index */
+.toc{
+  border-top:1px solid var(--line); margin-top:clamp(40px,7vw,72px);
+  padding-top:30px;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:2px;
+}
+.toc a{
+  text-decoration:none; color:var(--ink); padding:16px 4px 16px 0;
+  border-top:1px solid transparent; transition:color .15s;
+  display:flex; flex-direction:column; gap:5px;
+}
+.toc a:hover{ color:var(--coral-deep); }
+.toc a .n{ font-family:var(--mono); font-size:.7rem; letter-spacing:.12em; color:var(--coral-deep); }
+.toc a .t{ font-family:var(--serif); font-weight:600; font-size:1.02rem; line-height:1.1; }
+.toc a .s{ font-size:.8rem; color:var(--ink-mute); }
+
+/* ---------- PILLAR DIVIDER (dark band, full bleed) ---------- */
+.pillar{
+  background:var(--ink-2); color:var(--on-dark);
+  margin-top:clamp(56px,9vw,96px);
+  padding:clamp(48px,8vw,84px) 0;
+  scroll-margin-top:64px;
+}
+.pillar .inner{ max-width:var(--col); margin:0 auto; padding:0 clamp(20px,5vw,48px); }
+.pillar .kicker{
+  font-family:var(--mono); font-size:.74rem; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--coral); margin:0 0 8px;
+}
+.pillar .row{ display:flex; align-items:flex-start; gap:clamp(16px,4vw,40px); }
+.pillar .num{
+  font-family:var(--serif); font-weight:700; line-height:.8;
+  font-size:clamp(4rem,15vw,9.5rem); letter-spacing:-.04em;
+  color:transparent; -webkit-text-stroke:1.5px var(--on-dark-soft);
+  flex:0 0 auto;
+}
+.pillar .head{ padding-top:clamp(6px,1.5vw,18px); }
+.pillar h2{
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(1.9rem,5.2vw,3.1rem); line-height:1; letter-spacing:-.02em;
+  margin:0; color:var(--on-dark);
+}
+.pillar .tags{ display:flex; flex-wrap:wrap; gap:8px 10px; margin-top:18px; }
+.pillar .tags span{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--on-dark-soft);
+  border:1px solid color-mix(in oklch, var(--on-dark) 25%, transparent);
+  border-radius:999px; padding:6px 13px;
+}
+.pillar .tags span.pct{ color:var(--ink-2); background:var(--coral); border-color:var(--coral); font-weight:500; }
+.pillar .why{
+  margin:22px 0 0; max-width:54ch; color:var(--on-dark-soft);
+  font-size:1.02rem; line-height:1.5;
+}
+.pillar .why b{ color:var(--coral); font-weight:600; }
+
+/* ---------- IDEA ---------- */
+.ideas{ padding-top:clamp(40px,6vw,64px); }
+.idea{
+  padding:clamp(34px,5vw,52px) 0;
+  border-top:1px solid var(--line);
+}
+.idea:first-child{ border-top:none; padding-top:clamp(20px,3vw,28px); }
+.idea-top{ display:flex; align-items:baseline; gap:16px; margin-bottom:18px; }
+.idea-num{
+  font-family:var(--mono); font-weight:500; font-size:.92rem;
+  color:var(--coral-deep); letter-spacing:.04em;
+}
+.idea-cat{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-mute);
+}
+.idea-hook{
+  font-family:var(--serif); font-weight:600;
+  font-size:clamp(1.45rem,3.6vw,2.15rem); line-height:1.12;
+  letter-spacing:-.018em; margin:0; color:var(--ink-2);
+  text-wrap:balance;
+}
+.idea-bench{
+  display:inline-flex; align-items:center; gap:9px; margin:18px 0 0;
+  font-family:var(--mono); font-size:.74rem; letter-spacing:.02em;
+  color:var(--ink-soft); background:var(--paper-2);
+  border:1px solid var(--line); border-radius:8px; padding:8px 13px;
+}
+.idea-bench::before{
+  content:""; width:7px; height:7px; border-radius:50%;
+  background:var(--terra); flex:0 0 auto;
+}
+
+.block-label{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--ink-mute);
+  margin:30px 0 14px; display:flex; align-items:center; gap:10px;
+}
+.block-label::before{ content:""; width:18px; height:1.5px; background:var(--coral); }
+
+.idea ul{ list-style:none; margin:0; padding:0; }
+.idea ul li{
+  position:relative; padding:0 0 0 26px; margin:0 0 13px;
+  color:var(--ink); line-height:1.5;
+}
+.idea ul li:last-child{ margin-bottom:0; }
+.idea ul li::before{
+  content:""; position:absolute; left:0; top:.62em;
+  width:11px; height:2px; background:var(--coral);
+}
+
+/* CTA */
+.cta{
+  margin-top:28px; background:var(--coral-tint);
+  border-radius:14px; padding:22px 24px;
+  border:1px solid color-mix(in oklch, var(--coral) 22%, transparent);
+}
+.cta .lbl{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--coral-deep); display:block; margin-bottom:8px;
+}
+.cta p{ margin:0; color:var(--ink-2); font-size:1.05rem; line-height:1.45; }
+.cta p .q{ font-family:var(--serif); font-weight:600; }
+
+/* historia callout */
+.story{
+  margin-top:22px; border:1.5px dashed var(--line-2); border-radius:14px;
+  padding:22px 24px; background:color-mix(in oklch, var(--paper-2) 60%, transparent);
+}
+.story .lbl{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--terra); display:flex; align-items:center;
+  gap:10px; margin-bottom:10px;
+}
+.story .lbl .ic{
+  display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%;
+  background:var(--terra); color:var(--paper); font-size:.72rem; font-weight:700;
+  font-family:var(--sans);
+}
+.story p{ margin:0; color:var(--ink-soft); line-height:1.5; font-size:.98rem; }
+
+/* ---------- STRATEGY ---------- */
+.strategy{ background:var(--paper-2); margin-top:clamp(60px,9vw,100px); padding:clamp(56px,9vw,100px) 0; }
+.strategy-head{ max-width:var(--col); margin:0 auto clamp(20px,4vw,40px); padding:0 clamp(20px,5vw,48px); }
+.strategy-head .eyebrow{
+  font-family:var(--mono); font-size:.74rem; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--coral-deep); margin:0 0 18px;
+  display:flex; align-items:center; gap:12px;
+}
+.strategy-head .eyebrow::after{ content:""; flex:1; height:1px; background:var(--line-2); }
+.strategy-head h2{
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(2.2rem,6vw,3.6rem); line-height:1; letter-spacing:-.025em;
+  margin:0; color:var(--ink-2); max-width:18ch;
+}
+
+.sblock{ border-top:1px solid var(--line-2); padding:clamp(34px,5vw,52px) 0; }
+.sblock-top{ display:flex; align-items:baseline; gap:16px; margin-bottom:6px; }
+.sblock-n{
+  font-family:var(--mono); font-size:.82rem; font-weight:500; letter-spacing:.06em;
+  color:var(--coral-deep);
+}
+.sblock h3{
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(1.25rem,3vw,1.7rem); line-height:1.1; letter-spacing:-.01em;
+  margin:0; color:var(--ink-2); text-transform:none;
+}
+.sblock .lead{
+  font-size:clamp(1.05rem,2.3vw,1.25rem); line-height:1.4; color:var(--coral-deep);
+  font-family:var(--serif); font-weight:500; margin:16px 0 18px; max-width:46ch;
+}
+.sblock p.body{ margin:0 0 18px; color:var(--ink-soft); line-height:1.55; max-width:62ch; }
+.sblock p.body:last-child{ margin-bottom:0; }
+.sblock .urgent{
+  display:inline-flex; align-items:center; gap:8px; margin-bottom:16px;
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--paper); background:var(--coral-deep); border-radius:999px; padding:6px 13px;
+}
+
+/* sub-cards inside strategy */
+.scards{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:24px; }
+.scard{
+  background:var(--paper); border:1px solid var(--line); border-radius:14px;
+  padding:24px;
+}
+.scard h4{
+  font-family:var(--serif); font-weight:600; font-size:1.08rem; line-height:1.2;
+  margin:0 0 12px; color:var(--ink-2);
+}
+.scard p{ margin:0; color:var(--ink-soft); font-size:.96rem; line-height:1.5; }
+.scard .quote{
+  font-style:normal; color:var(--ink-2); font-weight:500;
+}
+
+/* cadence pillars viz */
+.cadence{ margin-top:26px; display:flex; flex-direction:column; gap:0; }
+.crow{
+  display:grid; grid-template-columns:1fr auto; gap:6px 18px;
+  padding:22px 0; border-top:1px solid var(--line);
+  align-items:start;
+}
+.crow:first-child{ border-top:1px solid var(--line-2); }
+.crow .cmain{ min-width:0; }
+.crow .cname{
+  font-family:var(--serif); font-weight:700; font-size:1.18rem; color:var(--ink-2);
+  letter-spacing:-.01em; margin:0; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+}
+.crow .cpurpose{
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--coral-deep); border:1px solid color-mix(in oklch,var(--coral) 30%,transparent);
+  border-radius:999px; padding:4px 10px;
+}
+.crow .cwhy{ margin:9px 0 0; color:var(--ink-soft); font-size:.95rem; line-height:1.45; max-width:58ch; }
+.crow .cwhy b{ color:var(--ink-2); font-weight:600; }
+.crow .cpct{
+  font-family:var(--serif); font-weight:700; font-size:clamp(1.6rem,4vw,2.2rem);
+  color:var(--ink-2); line-height:1; text-align:right; letter-spacing:-.02em;
+}
+.crow .cbarwrap{ grid-column:1 / -1; margin-top:14px; height:8px; background:var(--paper-3); border-radius:999px; overflow:hidden; }
+.crow .cbar{ height:100%; background:var(--coral); border-radius:999px; }
+.cadence-note{
+  margin:20px 0 0; font-family:var(--mono); font-size:.78rem; line-height:1.5;
+  color:var(--ink-mute);
+}
+
+/* ---------- FOOTER ---------- */
+.foot{
+  background:var(--ink-2); color:var(--on-dark);
+  padding:clamp(56px,9vw,96px) 0;
+}
+.foot .inner{ max-width:var(--col); margin:0 auto; padding:0 clamp(20px,5vw,48px); }
+.foot .big{
+  font-family:var(--serif); font-weight:700; font-size:clamp(2rem,7vw,4rem);
+  line-height:1; letter-spacing:-.03em; margin:0;
+}
+.foot .big .dot{ color:var(--coral); }
+.foot .sub{ margin:20px 0 0; color:var(--on-dark-soft); max-width:42ch; line-height:1.5; }
+.foot .end{
+  margin-top:40px; padding-top:24px; border-top:1px solid color-mix(in oklch,var(--on-dark) 18%,transparent);
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--on-dark-soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+}
+
+@media (max-width:680px){
+  body{ font-size:17px; }
+  .scards{ grid-template-columns:1fr; }
+  .pillar .row{ flex-direction:column; gap:8px; }
+  .pillar .num{ font-size:clamp(3.6rem,22vw,5rem); }
+  .crow{ grid-template-columns:1fr; }
+  .crow .cpct{ text-align:left; }
+}
+
+@media print{
+  .topbar,.progress{ display:none; }
+  .pillar,.foot{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <span class="mark">BULKY<b>.</b>DOLL</span>
+  <span class="tag">Ideas + Estrategia</span>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="wrap hero" data-screen-label="Portada">
+  <p class="eyebrow">Documento de trabajo · Nutrición deportiva</p>
+  <h1>Ideas de<br>contenido<span class="dot">.</span></h1>
+  <p class="lede">14 ángulos listos para grabar y una estrategia para convertir alcance en clientes.</p>
+  <div class="meta">
+    <span>14 ideas</span>
+    <span>4 pilares de contenido</span>
+    <span>5 frentes de estrategia</span>
+  </div>
+
+  <nav class="toc" aria-label="Índice">
+    <a href="#pilar-1"><span class="n">Pilar 01</span><span class="t">Mitos y mecanismos</span><span class="s">Ideas 01–06 · alcance</span></a>
+    <a href="#pilar-2"><span class="n">Pilar 02</span><span class="t">Educación práctica</span><span class="s">Ideas 07–10 · autoridad</span></a>
+    <a href="#pilar-3"><span class="n">Pilar 03</span><span class="t">Aplicación real</span><span class="s">Ideas 11–12 · confianza</span></a>
+    <a href="#pilar-4"><span class="n">Pilar 04</span><span class="t">Lifestyle</span><span class="s">Ideas 13–14 · conexión</span></a>
+    <a href="#estrategia"><span class="n">Estrategia</span><span class="t">Observaciones</span><span class="s">5 frentes de acción</span></a>
+  </nav>
+</section>
+
+<!-- ============ PILAR 01 ============ -->
+<section class="pillar" id="pilar-1" data-screen-label="Pilar 01 — Mitos y mecanismos">
+  <div class="inner">
+    <p class="kicker">Pilar de contenido</p>
+    <div class="row">
+      <div class="num">01</div>
+      <div class="head">
+        <h2>Mitos y mecanismos</h2>
+        <div class="tags"><span>Alcance</span><span class="pct">40% del contenido</span><span>Ideas 01 – 06</span></div>
+        <p class="why"><b>Para qué sirve:</b> traer gente nueva. Romper una creencia popular y explicar el mecanismo invisible detrás es lo que se comparte y te pone delante de desconocidos. Es tu motor de alcance — el formato que te llevó de 3-4K a 67K vistas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap ideas">
+  <article class="idea" data-screen-label="Idea 01">
+    <div class="idea-top"><span class="idea-num">01</span><span class="idea-cat">Mitos y mecanismos</span></div>
+    <h3 class="idea-hook">El pre-entreno que compras no te da energía — te la presta con intereses</h3>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>La mayoría contiene 150-200mg de cafeína — lo mismo que 2 cafés, pero a 4 veces el precio.</li>
+      <li>La "explosión" de las primeras semanas desaparece porque tu cerebro fabrica más receptores para compensar el bloqueo.</li>
+      <li>Dejar de tomarlo unos días resetea parcialmente la tolerancia — pero hay que hacerlo bien para no rendir peor.</li>
+      <li>Lo que sí mueve el rendimiento de verdad: glucosa disponible antes de entrenar y calidad del sueño de la noche anterior.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"¿Cuántas semanas llevas tomando pre-entreno y ya no sientes lo mismo que al principio?"</span></p></div>
+    <aside class="story">
+      <div class="lbl"><span class="ic">F</span>Historia sugerida — día del reel</div>
+      <p>Sube una historia el mismo día del reel preguntando qué toman antes de entrenar. La gente que responde quiere mejorar su rendimiento — esa conversación es una consultoría de nutrición deportiva a un paso.</p>
+    </aside>
+  </article>
+
+  <article class="idea" data-screen-label="Idea 02">
+    <div class="idea-top"><span class="idea-num">02</span><span class="idea-cat">Mitos y mecanismos</span></div>
+    <h3 class="idea-hook">Los carbohidratos de noche NO te hacen engordar — lo que sí te hace engordar es otra cosa</h3>
+    <div class="idea-bench">@saschafitness generó 1.8M de vistas con este mismo ángulo</div>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>El cuerpo no tiene un reloj que convierte los carbos en grasa pasada cierta hora — el balance calórico total del día es lo que manda.</li>
+      <li>Los carbos nocturnos aumentan el triptófano disponible → más serotonina → mejor melatonina → mejor sueño y recuperación.</li>
+      <li>Si entrenaste fuerte por la tarde, los carbos de noche reponen el glucógeno muscular que gastaste.</li>
+      <li>Lo que sí engorda de noche: estar en superávit calórico, independientemente del macronutriente.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"¿Le tienes miedo a los carbos de noche?"</span> — es uno de los mitos más arraigados, debate inmediato.</p></div>
+  </article>
+
+  <article class="idea" data-screen-label="Idea 03">
+    <div class="idea-top"><span class="idea-num">03</span><span class="idea-cat">Mitos y mecanismos</span></div>
+    <h3 class="idea-hook">Bajé 3 kilos en dos semanas sin comer carbohidratos — lo que nadie te explica sobre eso</h3>
+    <div class="idea-bench">@staiger.nutricion lo hizo con buen engagement</div>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>Gran parte de esa pérdida es agua — al eliminar carbos, el cuerpo vacía el glucógeno muscular que retiene agua.</li>
+      <li>No es lo mismo perder peso que perder grasa — y si entrenas, esa diferencia lo es todo.</li>
+      <li>Al volver a comer carbos, el peso regresa en días — no porque engordes, sino porque recuperas el agua normal.</li>
+      <li>Una pérdida de grasa real y sostenible raramente supera 0.5-1kg por semana sin sacrificar músculo.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"¿Alguna vez bajaste mucho peso rápido y lo recuperaste todo en días?"</span> — el porcentaje que diga sí te va a sorprender.</p></div>
+  </article>
+
+  <article class="idea" data-screen-label="Idea 04">
+    <div class="idea-top"><span class="idea-num">04</span><span class="idea-cat">Mitos y mecanismos</span></div>
+    <h3 class="idea-hook">Esto le pasa a tu cuerpo cuando llevas 3 días durmiendo mal — y tiene mucho que ver con el gym</h3>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>El cortisol sube — dificulta la pérdida de grasa y favorece el almacenamiento abdominal.</li>
+      <li>La grelina (hormona del hambre) se dispara — por eso tienes más antojos cuando duermes poco.</li>
+      <li>La síntesis proteica cae — entrenas igual pero construyes bastante menos músculo del que crees.</li>
+      <li>La cafeína enmascara la fatiga pero no puede restaurar lo que el sueño repara a nivel neurológico.</li>
+      <li>Dormir 7-8h impacta más en tu composición corporal que el suplemento más caro del mercado.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"¿Cuántas horas dormiste anoche?"</span> — encuesta sencilla, datos reales sobre tu audiencia.</p></div>
+    <aside class="story">
+      <div class="lbl"><span class="ic">F</span>Historia sugerida — día del reel</div>
+      <p>Este tipo de video de mecanismo biológico + creencia que se rompe es donde tienes tu mayor alcance. Sube una historia ese día con encuesta "¿Priorizas el sueño o el entreno cuando tienes que elegir?" — la gente que elige entreno es exactamente quien necesita lo que ofreces.</p>
+    </aside>
+  </article>
+
+  <article class="idea" data-screen-label="Idea 05">
+    <div class="idea-top"><span class="idea-num">05</span><span class="idea-cat">Mitos y mecanismos</span></div>
+    <h3 class="idea-hook">Come bien, entrena, y sigues sin energía — esto es lo que nadie te está explicando</h3>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>La energía no es solo calorías — depende de cómo fluctúa tu glucosa hora a hora durante el día.</li>
+      <li>Comer "saludable" pero con picos y bajones constantes genera más fatiga que una comida de carbos simples bien cronometrada.</li>
+      <li>El cortisol matutino es tu aliado si duermes bien — si no, te roba energía desde que abres los ojos.</li>
+      <li>Tres días con mal sueño impactan más en tu rendimiento que tres días comiendo peor.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"¿A qué hora del día te sientes más sin energía?"</span> — ese dato define exactamente quién es tu audiencia.</p></div>
+  </article>
+
+  <article class="idea" data-screen-label="Idea 06">
+    <div class="idea-top"><span class="idea-num">06</span><span class="idea-cat">Mitos y mecanismos</span></div>
+    <h3 class="idea-hook">Por qué siempre tienes hambre aunque hayas comido — la respuesta está en tu glucosa</h3>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>Los carbos simples generan un pico de glucosa rápido que cae igual de rápido — eso activa la señal de hambre en el cerebro.</li>
+      <li>El volumen importa: alimentos muy calóricos pero pequeños en volumen engañan menos al estómago.</li>
+      <li>Comer rápido reduce la señal de saciedad — el cerebro tarda 15-20 minutos en registrarla desde el estómago.</li>
+      <li>Estrategia práctica: empieza siempre por proteína y verdura — los carbos al final cambian completamente cómo te sientes.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"¿Cuándo sientes más hambre — mañana, tarde o noche?"</span> — eso te dice qué video hacer después.</p></div>
+  </article>
+</div>
+
+<!-- ============ PILAR 02 ============ -->
+<section class="pillar" id="pilar-2" data-screen-label="Pilar 02 — Educación práctica">
+  <div class="inner">
+    <p class="kicker">Pilar de contenido</p>
+    <div class="row">
+      <div class="num">02</div>
+      <div class="head">
+        <h2>Educación práctica</h2>
+        <div class="tags"><span>Autoridad</span><span class="pct">25% del contenido</span><span>Ideas 07 – 10</span></div>
+        <p class="why"><b>Para qué sirve:</b> que te tomen en serio. Explicar el cómo y el porqué con criterio — fórmulas, proteína, creatina — te posiciona como la nutricionista que sabe, no una cuenta más. Es lo que convierte a un espectador casual en alguien que confía en tu juicio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap ideas">
+  <article class="idea" data-screen-label="Idea 07">
+    <div class="idea-top"><span class="idea-num">07</span><span class="idea-cat">Educación práctica</span></div>
+    <h3 class="idea-hook">Cuántas calorías necesitas realmente para perder grasa sin perder músculo — sin apps, sin fórmulas raras</h3>
+    <div class="idea-bench">@saschafitness generó +2M de vistas con la fórmula Mifflin — tu versión sencilla tiene el mismo potencial</div>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>La fórmula más validada: Mifflin-St Jeor — hazlo con un ejemplo real y concreto, no en abstracto.</li>
+      <li>Mujer de ejemplo: 60kg, 165cm, 27 años, entrena 4 días = aprox. 1800 kcal de mantenimiento.</li>
+      <li>Para perder grasa sin perder músculo: déficit del 10-15% sobre ese número, nada más.</li>
+      <li>Para ganar músculo: superávit del 5-10% — más que eso solo acumula grasa innecesaria.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"Dime tu peso y altura en comentarios y te digo tu mantenimiento aproximado."</span> — engagement muy alto, abre DMs de forma natural.</p></div>
+  </article>
+
+  <article class="idea" data-screen-label="Idea 08">
+    <div class="idea-top"><span class="idea-num">08</span><span class="idea-cat">Educación práctica</span></div>
+    <h3 class="idea-hook">Tu cuerpo no necesita más proteína — necesita distribuirla mejor. Esto cambia todo</h3>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>Para activar la síntesis muscular necesitas un umbral mínimo de leucina por comida (~25-40g de proteína completa).</li>
+      <li>Comer 150g de proteína en 1-2 comidas no activa más síntesis que distribuirlos en 4 tomas.</li>
+      <li>4 comidas con 35g de fuente completa activan más síntesis muscular total que 2 comidas con 70g cada una.</li>
+      <li>Aplicación directa: el desayuno con solo avena, sin proteína, está tirando a la basura parte de tu entrenamiento.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"¿En cuántas comidas distribuyes tu proteína al día?"</span> — fácil de responder, muchos comentarios.</p></div>
+  </article>
+
+  <article class="idea" data-screen-label="Idea 09">
+    <div class="idea-top"><span class="idea-num">09</span><span class="idea-cat">Educación práctica</span></div>
+    <h3 class="idea-hook">Tres errores que comete casi todo el mundo con la creatina — incluido yo antes de estudiar esto</h3>
+    <div class="idea-bench">@marcefitness hizo 128K vistas con exactamente este ángulo</div>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>Error 1: tomarla solo los días de entreno — funciona por saturación, hay que tomarla todos los días.</li>
+      <li>Error 2: creer que más es mejor — 3-5g al día es el rango con más evidencia, el exceso sale por la orina.</li>
+      <li>Error 3: esperar resultados en días — tarda 2-4 semanas en saturar el músculo, los cambios son graduales.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"¿Ya tomas creatina o tienes dudas para empezar?"</span> — abre DMs de forma muy natural.</p></div>
+  </article>
+
+  <article class="idea" data-screen-label="Idea 10">
+    <div class="idea-top"><span class="idea-num">10</span><span class="idea-cat">Educación práctica</span></div>
+    <h3 class="idea-hook">Cuánto engorda el alcohol realmente — la cuenta que nadie quiere hacer pero todo el mundo necesita saber</h3>
+    <div class="idea-bench">@staiger.nutricion 220K vistas convirtiendo bebidas a calorías y kg de grasa</div>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>El alcohol aporta 7 kcal/g — más que los carbos (4) pero menos que la grasa (9).</li>
+      <li>Una lata de cerveza ~200 kcal, copa de vino ~120 kcal, gin tonic ~200 kcal — en una noche suman rápido.</li>
+      <li>El alcohol prioriza su metabolismo y frena la quema de grasa mientras lo procesas — puede durar horas.</li>
+      <li>La pizza de después de salir no es casualidad — el alcohol baja la inhibición alimentaria, y eso también suma.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"¿Equipo cerveza, vino o gin tonic?"</span> — ligero, genera debate, se comparte mucho.</p></div>
+  </article>
+</div>
+
+<!-- ============ PILAR 03 ============ -->
+<section class="pillar" id="pilar-3" data-screen-label="Pilar 03 — Aplicación real">
+  <div class="inner">
+    <p class="kicker">Pilar de contenido</p>
+    <div class="row">
+      <div class="num">03</div>
+      <div class="head">
+        <h2>Aplicación real</h2>
+        <div class="tags"><span>Confianza</span><span class="pct">20% del contenido</span><span>Ideas 11 – 12</span></div>
+        <p class="why"><b>Para qué sirve:</b> que confíen en ti. Mostrar lo que comes tú, cómo manejas un mal día — te vuelve humana y cercana, no un manual. La gente contrata a quien siente que la entiende, y este pilar es el puente entre "sabe mucho" y "quiero que me ayude a mí".</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap ideas">
+  <article class="idea" data-screen-label="Idea 11">
+    <div class="idea-top"><span class="idea-num">11</span><span class="idea-cat">Aplicación real</span></div>
+    <h3 class="idea-hook">Lo que como yo en un día de entreno — y te explico exactamente por qué lo elijo</h3>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>Muestra el desayuno pre-gym con el razonamiento detrás: glucosa disponible, sin pesadez en el estómago.</li>
+      <li>Post-entreno sin obsesionarse con "la ventana anabólica" — que no es tan urgente como venden los suplementos.</li>
+      <li>Un momento honesto: "esto no es perfecto pero funciona para mi vida" — conecta más que un día impecable.</li>
+      <li>Los macros aproximados de cada comida explicados de forma natural, sin app visible.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"Si quieres que explique alguna de estas comidas en detalle, dímelo abajo."</span></p></div>
+  </article>
+
+  <article class="idea" data-screen-label="Idea 12">
+    <div class="idea-top"><span class="idea-num">12</span><span class="idea-cat">Aplicación real</span></div>
+    <h3 class="idea-hook">Soy nutricionista deportiva y esto es lo que hago yo cuando tengo un mal día de alimentación</h3>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>La mayoría cree que un "mal día" arruina el progreso de semanas — la realidad fisiológica es mucho menos dramática.</li>
+      <li>Lo que sí importa: el patrón de los últimos 30 días, no el día aislado.</li>
+      <li>Cómo reencuadrar el día siguiente sin caer en restricción compensatoria (que sí daña el metabolismo).</li>
+      <li>Tu reacción honesta y humana — no el discurso de "todo con moderación" que ya todos conocen.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"¿Cuándo fue la última vez que tuviste un mal día de comida? ¿Cómo lo manejaste?"</span> — comentarios muy personales.</p></div>
+  </article>
+</div>
+
+<!-- ============ PILAR 04 ============ -->
+<section class="pillar" id="pilar-4" data-screen-label="Pilar 04 — Lifestyle">
+  <div class="inner">
+    <p class="kicker">Pilar de contenido</p>
+    <div class="row">
+      <div class="num">04</div>
+      <div class="head">
+        <h2>Lifestyle</h2>
+        <div class="tags"><span>Conexión</span><span class="pct">15% del contenido</span><span>Ideas 13 – 14</span></div>
+        <p class="why"><b>Para qué sirve:</b> que se queden. Cocinar, dormir, tu día a día — es el pegamento entre publicaciones. No vende directo, pero construye el vínculo y el sentido de humor que hacen que una seguidora te elija a ti antes que a otra cuenta igual de informada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap ideas">
+  <article class="idea" data-screen-label="Idea 13">
+    <div class="idea-top"><span class="idea-num">13</span><span class="idea-cat">Lifestyle</span></div>
+    <h3 class="idea-hook">Cocina conmigo: lo que preparo cuando no tengo tiempo ni ganas pero quiero comer bien</h3>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>Receta real, imperfecta, menos de 20 minutos — airfryer, ingredientes de nevera.</li>
+      <li>Explica mientras cocinas por qué elegiste esos ingredientes — como si le hablaras a una amiga.</li>
+      <li>Al final: los macros aproximados del plato explicados en 30 segundos, sin app.</li>
+      <li>El humor espontáneo que ya tienes en los videos de cocina es tu sello — es lo que fideliza.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"¿Qué quieren que cocine la próxima vez?"</span> — te dan el calendario de contenido gratis.</p></div>
+  </article>
+
+  <article class="idea" data-screen-label="Idea 14">
+    <div class="idea-top"><span class="idea-num">14</span><span class="idea-cat">Lifestyle</span></div>
+    <h3 class="idea-hook">Lo que cambió en mi cuerpo y en mi energía desde que empecé a priorizar el sueño sobre todo lo demás</h3>
+    <div class="block-label">Cómo desarrollarlo</div>
+    <ul>
+      <li>No es un video de consejos genéricos — es tu experiencia personal: qué notaste tú, con qué métricas.</li>
+      <li>El ángulo: "esto lo sé porque lo estudié, pero solo lo apliqué de verdad cuando lo viví" — da credencial sin sonar pedante.</li>
+      <li>Cierra conectando con el hilo de energía y mecanismos que ya te funciona en tu canal.</li>
+      <li>Incluye un dato concreto que te sorprendió cuando lo estudiaste — eso es lo que la gente guarda.</li>
+    </ul>
+    <div class="cta"><span class="lbl">CTA sugerido</span><p><span class="q">"¿Cuántas horas duermes de media? Déjalo en comentarios."</span> — muy fácil de responder.</p></div>
+  </article>
+</div>
+
+<!-- ============ ESTRATEGIA ============ -->
+<section class="strategy" id="estrategia" data-screen-label="Observaciones y estrategia">
+  <div class="strategy-head">
+    <p class="eyebrow">Observaciones y estrategia</p>
+    <h2>Lo que convierte alcance en clientes</h2>
+  </div>
+
+  <div class="wrap">
+    <!-- 01 -->
+    <div class="sblock">
+      <div class="sblock-top"><span class="sblock-n">01</span><h3>Patrón de contenido — lo que explica el 15×</h3></div>
+      <p class="lead">Temas que rompen una creencia popular + explican el mecanismo invisible = viral.</p>
+      <p class="body">El video del Monster no explotó porque era de nutrición. Explotó porque contradijo algo que la gente asume (más Monster = más energía), explicó por qué está mal a nivel fisiológico (adenosina), y lo hizo de forma simple. Ese mismo patrón — creencia popular + mecanismo biológico + explicación directa — es lo que genera polaridad, retención y compartidos. Los temas de energía, rendimiento y sueño son el territorio donde ese patrón te funciona mejor porque ahí vives como nutricionista deportiva. Las ideas 01 a 06 de este documento están construidas exactamente sobre esa fórmula.</p>
+      <div class="scards">
+        <div class="scard"><h4>Energía + mecanismo = tu fórmula</h4><p>67K vs 3-4K de promedio no es suerte — es estructura. Derribar creencias con ciencia es el formato con mejor ratio de alcance orgánico en este nicho. Una vez por semana mínimo.</p></div>
+        <div class="scard"><h4>Series &gt; videos sueltos</h4><p>El video del Monster generó una parte 2 porque la audiencia lo pidió. Las series retienen seguidores entre publicaciones, acumulan vistas cruzadas y son lo que mejor le funciona al algoritmo ahora.</p></div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="sblock">
+      <div class="sblock-top"><span class="sblock-n">02</span><h3>Cadencia de contenido — distribución sugerida</h3></div>
+      <p class="lead">Cuatro pilares, cuatro funciones. Cada uno hace un trabajo distinto en el camino de desconocido a cliente.</p>
+      <div class="cadence">
+        <div class="crow">
+          <div class="cmain">
+            <p class="cname">Mitos y mecanismos <span class="cpurpose">Alcance</span></p>
+            <p class="cwhy"><b>Para qué:</b> atraer gente nueva. Es el contenido que se comparte y te pone delante de desconocidos — la puerta de entrada al perfil.</p>
+          </div>
+          <div class="cpct">40%</div>
+          <div class="cbarwrap"><div class="cbar" style="width:40%"></div></div>
+        </div>
+        <div class="crow">
+          <div class="cmain">
+            <p class="cname">Educación práctica <span class="cpurpose">Autoridad</span></p>
+            <p class="cwhy"><b>Para qué:</b> que te tomen en serio. Demuestra criterio y te posiciona como la nutricionista que sabe, no una cuenta más.</p>
+          </div>
+          <div class="cpct">25%</div>
+          <div class="cbarwrap"><div class="cbar" style="width:25%"></div></div>
+        </div>
+        <div class="crow">
+          <div class="cmain">
+            <p class="cname">Aplicación real <span class="cpurpose">Confianza</span></p>
+            <p class="cwhy"><b>Para qué:</b> que confíen en ti. Mostrarte humana y cercana es el puente entre "sabe mucho" y "quiero que me ayude a mí".</p>
+          </div>
+          <div class="cpct">20%</div>
+          <div class="cbarwrap"><div class="cbar" style="width:20%"></div></div>
+        </div>
+        <div class="crow">
+          <div class="cmain">
+            <p class="cname">Lifestyle <span class="cpurpose">Conexión</span></p>
+            <p class="cwhy"><b>Para qué:</b> que se queden. El pegamento entre publicaciones; construye el vínculo que hace que te elijan a ti.</p>
+          </div>
+          <div class="cpct">15%</div>
+          <div class="cbarwrap"><div class="cbar" style="width:15%"></div></div>
+        </div>
+      </div>
+      <p class="cadence-note">Distribución sugerida de 4 videos/semana. Actualmente subes ~1 cada 2 días — la frecuencia es buena, la mezcla puede mejorar.</p>
+    </div>
+
+    <!-- 03 -->
+    <div class="sblock">
+      <div class="sblock-top"><span class="sblock-n">03</span><h3>Monetización — esto es lo urgente</h3></div>
+      <span class="urgent">● Prioridad</span>
+      <p class="lead">Cuando subas un reel de energía/cafeína/mecanismos: historia el mismo día con CTA indirecto.</p>
+      <p class="body">Es el momento de mayor exposición de tu canal. La audiencia que vio el reel ya está en modo "quiero entender mi cuerpo mejor" — una historia ese día con algo del tipo "¿Quieres que te ayude personalmente con esto?" o "Tengo X plazas para asesorías este mes" convierte mucho mejor que cualquier post de servicios genérico. No tienes que explicar nada más. Solo abrir la puerta en el momento exacto de máxima atención.</p>
+      <div class="scards">
+        <div class="scard"><h4>Tu bio hace que pierdas clientes antes de captarlos</h4><p><span class="quote">"Si quieres que te ayude con tu alimentación escríbeme"</span> no dice a quién, para qué ni con qué resultado. Cambiar a algo como <span class="quote">"Nutricionista deportiva · te ayudo a entrenar mejor con lo que comes · DM abierto"</span> filtra mejor y convierte más.</p></div>
+        <div class="scard"><h4>Un resultado concreto vale más que cualquier descripción de servicios</h4><p>Una historia o post con "esto consiguió alguien que trabaja conmigo" — aunque sea un cambio pequeño y concreto — es tu mejor argumento de venta. La gente no compra servicios, compra resultados que se parecen a los suyos.</p></div>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="sblock">
+      <div class="sblock-top"><span class="sblock-n">04</span><h3>Presencia y conexión — antes de crecer, esto</h3></div>
+      <div class="scards">
+        <div class="scard"><h4>Un highlight de "quién soy" — no es opcional si quieres vender</h4><p>Tienes 629 seguidores y ningún lugar donde se te vea como persona antes de que te sigan. Un highlight o reel de presentación: qué estudias, por qué nutrición deportiva, cómo entrenas tú. Cuando alguien nuevo llega a tu perfil, ese es el video que decide si se queda.</p></div>
+        <div class="scard"><h4>Un highlight de resultados — o tu propio caso</h4><p>Cualquier evidencia concreta de que lo que dices funciona. No tiene que ser transformación dramática — puede ser tu propio proceso, algo que mejoró en ti, o un mensaje de alguien. La gente compra prueba social antes que propuestas.</p></div>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="sblock">
+      <div class="sblock-top"><span class="sblock-n">05</span><h3>Si algún día piensas en YouTube — una sola cosa</h3></div>
+      <p class="lead">YouTube Shorts primero, no videos largos — recicla lo que ya funciona.</p>
+      <p class="body">Los reels que ya tienes (especialmente el del Monster con 67K) se pueden subir tal cual a YouTube Shorts sin editar nada. YouTube Shorts indexa diferente a Instagram — el mismo video puede llegar a una audiencia completamente nueva. Si un Short despega ahí, entonces vale la pena pensar en videos largos de 8-10 minutos explicando los mismos temas con más profundidad. El formato largo en YouTube con tu estilo educativo (mecanismo + creencia + explicación simple) tiene mucho potencial. Pero el paso uno es redistribuir lo que ya tienes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="inner">
+    <p class="big">Energía + mecanismo<br>= tu fórmula<span class="dot">.</span></p>
+    <p class="sub">14 ideas listas, 4 pilares que se equilibran y un momento exacto para convertir. El resto es grabar.</p>
+    <div class="end"><span>Bulky.doll</span><span>Ideas de contenido · 7 / 7</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function upd(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?(h.scrollTop/max)*100:0;
+    bar.style.width=p+'%';
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  upd();
+})();
+</script>
+</body>
+</html>
